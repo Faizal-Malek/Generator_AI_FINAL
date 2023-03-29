@@ -78,7 +78,6 @@ def main(backlayerImage,image_list2,MainLoop, layerCounter1,layerCounter2):
     total_temp_image_plac_holder = len(temp_image_plac_holder)
     subMain(imageLayer_3, temp_image_plac_holder, subMain_loop, counterLayer2, total_temp_image_plac_holder)
 
-
 def subMain(backlayerImage,image_list2,subMain_loop, layerCounter1,layerCounter2):
     save_inde_2 =0
     save_index = 0
