@@ -19,9 +19,9 @@ imageLayer_5 = ["./images/Sword.png"]
 
 # temporary images placeholder
 temp_image_plac_holder = []
-total_temp_image_plac_holder = len(temp_image_plac_holder)
+global total_temp_image_plac_holder
 temp_image_plac_holder2 = []
-total_temp_image_plac_holder2 = len(temp_image_plac_holder2)
+global total_temp_image_plac_holder2
 temp_image_plac_holder_3 = []
 total_temp_image_plac_holder3 = len(temp_image_plac_holder_3)
 temp_image_plac_holder_4 = []
@@ -60,10 +60,11 @@ def random_loop(Layer_Counter):
     image_rand_list.append(layerIndex1_random)
 
     return layerIndex1_random
+global save_index
+global save_index_
+def main(backlayerImage,image_list2,MainLoop, layerCounter1,layerCounter2):
 
-def main(backlayerImage,image_list2, m_loop, layerCounter1,layerCounter2):
-
-    for layer in range(m_loop):
+    for layer in range(MainLoop):
         image_Layer_1 = Image.open(r"" + backlayerImage[random_loop(layerCounter1)]).convert("RGBA")
         image_Layer_2 = Image.open(r"" + image_list2[random_loop(layerCounter2)]).convert("RGBA")
 
@@ -74,20 +75,39 @@ def main(backlayerImage,image_list2, m_loop, layerCounter1,layerCounter2):
         #results1.show()
 
         temp_image_plac_holder.append(results1)
+    total_temp_image_plac_holder = len(temp_image_plac_holder)
+    subMain(imageLayer_3, temp_image_plac_holder, subMain_loop, counterLayer2, total_temp_image_plac_holder)
 
-    print(len(temp_image_plac_holder))
-    subMain(imageLayer_3, temp_image_plac_holder, subMain_loop, len(temp_image_plac_holder), 2)
 
 def subMain(backlayerImage,image_list2,subMain_loop, layerCounter1,layerCounter2):
-
+    save_inde_2 =0
+    save_index = 0
     for i in range(subMain_loop):
-        imageLayer = Image.open(r"" + backlayerImage[random_loop(layerCounter2)]).convert("RGBA")
+        imageLayer = Image.open(r"" + backlayerImage[random_loop(layerCounter1)]).convert("RGBA")
 
         Layer = Image.new("RGBA", imageLayer.size, (0, 0, 0, 0))
         Layer.paste(imageLayer, (0, 0))
+        save_index += 1
+        results = Image.alpha_composite(image_list2[random_loop(layerCounter2)], Layer)
+        #results.show()
+        results.save("./image_results/" + str(save_index) + ".png")
+        temp_image_plac_holder2.append(results)
 
+    total_temp_image_plac_holder2 = len(temp_image_plac_holder2)
+    subLayer(imageLayer_4,temp_image_plac_holder2, subMain_loop, total_temp_image_plac_holder2, counterLayer4,total_temp_image_plac_holder2)
+
+def subLayer(frontlayerImage,image_list2,subMain_loop, layerCounter1,layerCounter2, save_index):
+
+    save_index_ = save_index
+    for i in range(subMain_loop):
+        imageLayer = Image.open(r"" + frontlayerImage[random_loop(layerCounter2)]).convert("RGBA")
+
+        Layer = Image.new("RGBA", imageLayer.size, (0, 0, 0, 0))
+        Layer.paste(imageLayer, (0, 0))
+        save_index_ +=1
         results = Image.alpha_composite(image_list2[random_loop(layerCounter1)], Layer)
-        results.show()
+        #results.show()
+        results.save("./image_results/" + str(save_index_) + ".png")
         temp_image_plac_holder2.append(results)
 
 main(imageLayer_1, imageLayer_2, main_loop, counterLayer1, counterLayer2)
